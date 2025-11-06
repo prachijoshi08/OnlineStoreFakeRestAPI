@@ -1,39 +1,19 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>OnlineStoreFakeRestAPI</groupId>
-  <artifactId>OnlineStoreFakeRestAPI</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  
-    <build>
-		<pluginManagement>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-			<plugins>
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-compiler-plugin</artifactId>
-					<version>3.11.0</version>
-				</plugin>
+	<modelVersion>4.0.0</modelVersion>
 
-				<plugin>
-					<groupId>org.apache.maven.plugins</groupId>
-					<artifactId>maven-surefire-plugin</artifactId>
-					<version>3.2.2</version>
-					<configuration>
-						<suiteXmlFiles>
-							<suiteXmlFile>testng.xml</suiteXmlFile>
-						</suiteXmlFiles>
-					</configuration>
-				</plugin>
+	<groupId>OnlineStoreFakeRestAPI</groupId>
+	<artifactId>OnlineStoreFakeRestAPI</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
 
-			</plugins>
-
-		</pluginManagement>
-
-	</build>
-
-
-	<!-- Here you can change the versions in future -->
+	<!-- ================= Properties ================= -->
 	<properties>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+
 		<rest-assured-version>5.5.0</rest-assured-version>
 		<testng-version>7.10.2</testng-version>
 		<json-path-version>5.5.0</json-path-version>
@@ -48,44 +28,51 @@
 		<extentreports-version>5.1.2</extentreports-version>
 	</properties>
 
-
+	<!-- ================= Dependencies ================= -->
 	<dependencies>
-		<dependency>
-			<groupId>io.rest-assured</groupId>
-			<artifactId>rest-assured</artifactId>
-			<version>${rest-assured-version}</version>
-			<scope>test</scope>
-		</dependency>
 
-
+		<!-- TestNG -->
 		<dependency>
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
 			<version>${testng-version}</version>
-			<scope>test</scope>
 		</dependency>
 
+		<!-- REST Assured Core -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured</artifactId>
+			<version>${rest-assured-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured</artifactId>
+			<version>5.5.0</version>
+
+		</dependency>
+
+
+		<!-- REST Assured JSON/XML Paths -->
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>json-path</artifactId>
 			<version>${json-path-version}</version>
-			<scope>test</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>xml-path</artifactId>
 			<version>${xml-path-version}</version>
-			<scope>test</scope>
 		</dependency>
 
+		<!-- Schema Validator -->
 		<dependency>
 			<groupId>io.rest-assured</groupId>
 			<artifactId>json-schema-validator</artifactId>
 			<version>${json-schema-validator-version}</version>
-			<scope>test</scope>
 		</dependency>
 
+		<!-- JSON libraries (keep one if not needed both) -->
 		<dependency>
 			<groupId>org.json</groupId>
 			<artifactId>json</artifactId>
@@ -98,6 +85,7 @@
 			<version>${gson-version}</version>
 		</dependency>
 
+		<!-- OAuth/Authentication -->
 		<dependency>
 			<groupId>com.github.scribejava</groupId>
 			<artifactId>scribejava-apis</artifactId>
@@ -105,37 +93,65 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<!-- Fake data generator -->
 		<dependency>
 			<groupId>com.github.javafaker</groupId>
 			<artifactId>javafaker</artifactId>
 			<version>${javafaker-version}</version>
 		</dependency>
 
+		<!-- Jackson JSON Mapper -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 			<version>${jackson-databind-version}</version>
 		</dependency>
 
+		<!-- Allure Reporting -->
 		<dependency>
 			<groupId>io.qameta.allure</groupId>
 			<artifactId>allure-testng</artifactId>
 			<version>${allure-testng-version}</version>
 			<scope>test</scope>
 		</dependency>
-		
-	    
-		<!-- https://mvnrepository.com/artifact/com.aventstack/extentreports -->
+
+		<!-- Extent Reports -->
 		<dependency>
 			<groupId>com.aventstack</groupId>
 			<artifactId>extentreports</artifactId>
 			<version>${extentreports-version}</version>
 		</dependency>
-		
-		
+
 	</dependencies>
-  
-  
-  
-  
+
+	<!-- ================= Build Plugins ================= -->
+	<build>
+		<plugins>
+
+			<!-- Compiler Plugin -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.11.0</version>
+				<configuration>
+					<source>${maven.compiler.source}</source>
+					<target>${maven.compiler.target}</target>
+				</configuration>
+			</plugin>
+
+			<!-- Surefire Plugin for TestNG -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.2.2</version>
+				<configuration>
+					<suiteXmlFiles>
+						<suiteXmlFile>testng.xml</suiteXmlFile>
+					</suiteXmlFiles>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
 </project>

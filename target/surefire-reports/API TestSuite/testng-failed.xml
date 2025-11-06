@@ -4,6 +4,23 @@
   <listeners>
     <listener class-name="utils.ExtentReporter"/>
   </listeners>
+  <test thread-count="2" parallel="tests" name="User Tests(failed)" verbose="0">
+    <classes>
+      <class name="testcases.UserTests">
+        <methods>
+          <include name="testDeleteUser"/>
+          <include name="testGetUsersSorted"/>
+          <include name="testGetUsersSortedAsc"/>
+          <include name="testGetAllUsers"/>
+          <include name="testCreateUser"/>
+          <include name="testGetUsersWithLimit"/>
+          <include name="testUpdateUser"/>
+          <include name="testGetUserById"/>
+          <include name="setup"/>
+        </methods>
+      </class> <!-- testcases.UserTests -->
+    </classes>
+  </test> <!-- User Tests(failed) -->
   <test thread-count="2" parallel="tests" name="Product Tests(failed)" verbose="0">
     <classes>
       <class name="testcases.ProductTests">
@@ -23,23 +40,6 @@
       </class> <!-- testcases.ProductTests -->
     </classes>
   </test> <!-- Product Tests(failed) -->
-  <test thread-count="2" parallel="tests" name="User Tests(failed)" verbose="0">
-    <classes>
-      <class name="testcases.UserTests">
-        <methods>
-          <include name="testDeleteUser"/>
-          <include name="testGetUsersSorted"/>
-          <include name="testGetUsersSortedAsc"/>
-          <include name="testGetAllUsers"/>
-          <include name="testCreateUser"/>
-          <include name="testGetUsersWithLimit"/>
-          <include name="testUpdateUser"/>
-          <include name="testGetUserById"/>
-          <include name="setup"/>
-        </methods>
-      </class> <!-- testcases.UserTests -->
-    </classes>
-  </test> <!-- User Tests(failed) -->
   <test thread-count="2" parallel="tests" name="Auth Tests(failed)" verbose="0">
     <classes>
       <class name="testcases.LoginTests">
